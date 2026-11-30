@@ -1,17 +1,10 @@
-resource "aws_vpc" "name" {
-    cidr_block = "10.0.0.0/16"
-    tags = {
-      Name = "test_vpp"
-    }
-  
-}
 
+resource "aws_instance" "name3" {
+  ami           = "ami-0fc046003f946a104"
+  instance_type = "t2.micro"
+  subnet_id     = aws_subnet.name2.id
 
-resource "aws_subnet" "name2" {
-    vpc_id = aws_vpc.name.id
-    cidr_block = "10.0.0.0/24"
-    tags = {
-      Name = "mysubnet1"
-    }
-  
+  tags = {
+    Name = "my_ec2"
+  }
 }

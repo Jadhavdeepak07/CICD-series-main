@@ -31,6 +31,21 @@ jobs:
 
       - name: Terraform Validate
         run: terraform validate
+        
+      - name: Debug Terraform Directory
+        run: |
+          echo "Current directory:"
+          pwd
+
+          echo "Repository files:"
+          ls -la
+
+          echo "Terraform files:"
+          find . -name "*.tf"
+
+          echo "GitHub workspace:"
+          echo "$GITHUB_WORKSPACE"
+
 
       - name: Terraform Plan
         run: terraform plan -out=tfplan
